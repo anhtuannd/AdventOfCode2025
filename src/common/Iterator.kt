@@ -1,3 +1,4 @@
+package common
 
 public inline fun <T> Iterable<T>.existsBoth(predicate1: (T) -> Boolean, predicate2: (T) -> Boolean): Boolean {
     if (this is Collection && isEmpty()) return false

@@ -1,26 +1,18 @@
+package y2025
+
+import aoc.Input
+import aoc.Solution
 import java.io.BufferedReader
-import java.io.File
-import java.io.Reader
-import kotlin.math.abs
-import kotlin.system.measureTimeMillis
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val runningTime = measureTimeMillis {
-        Day9().process2()
-    }
-    println("Exec time: $runningTime")
-}
-
-class Day12 {
+class Day12(private val inputData: Input) : Solution {
     val shapeList = mutableListOf<Shape>()
     val input = mutableListOf<Case>()
-    var max = 0L
 
-    fun process1() {
-        max = 0L
+    init {
         readInput()
+    }
+
+    override fun part1(): Any {
         input.forEach { case ->
             for (i in 1 until case.size.first - 1) {
                 for (j in 1 until case.size.second - 1) {
@@ -28,14 +20,10 @@ class Day12 {
                 }
             }
         }
-        println(max)
+        TODO()
     }
 
-    fun process2() {
-        max = 0L
-        readInput()
-        println(max)
-    }
+    override fun part2(): Any = TODO()
 
     fun loop() {
         for (k in 0 until 6) {
@@ -52,17 +40,19 @@ class Day12 {
     }
 
     fun readInput() {
-        File("input12.txt").bufferedReader().use { reader ->
+        inputData.text.reader().buffered().use { reader ->
             // read 6 shapes
             repeat(6) { shapeList.add(readShape(reader)) }
             var line = reader.readLine()
             while (line != null) {
-                input.add(
-                    Case(
-                        line.substringBefore(": ").readSize(),
-                        line.substringAfter(": ").readSet()
+                if (line.isNotBlank()) {
+                    input.add(
+                        Case(
+                            line.substringBefore(": ").readSize(),
+                            line.substringAfter(": ").readSet()
+                        )
                     )
-                )
+                }
                 line = reader.readLine()
             }
         }

@@ -1,27 +1,17 @@
-import java.io.File
-import kotlin.math.abs
-import kotlin.math.log10
-import kotlin.math.pow
+package y2025
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    Day3().process()
-}
+import aoc.Input
+import aoc.Solution
 
-class Day3 {
-    fun process() {
-        var count = 0L
-        File("input3.txt").forEachLine {
-            count += parseItem(it)
-        }
-        println(count)
-    }
+class Day03(private val input: Input) : Solution {
+    override fun part1(): Any = input.lines.sumOf { maxJoltage(it, 2) }
 
-    fun parseItem(item: String): Long {
+    override fun part2(): Any = input.lines.sumOf { maxJoltage(it, 12) }
+
+    /** Largest number formed by picking [maxDigit] digits from [item], in order. */
+    private fun maxJoltage(item: String, maxDigit: Int): Long {
         var total = 0L
         var currentStart = 0
-        val maxDigit = 12
         for (startPos in 0..<maxDigit) {
             var first = 0
             val lastItemPosition = item.length - (maxDigit - startPos - 1)
@@ -33,8 +23,6 @@ class Day3 {
             }
             total = total * 10 + first
         }
-
         return total
     }
 }
-

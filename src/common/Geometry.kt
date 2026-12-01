@@ -1,3 +1,5 @@
+package common
+
 import kotlin.math.sqrt
 
 data class Point(val x: Long, val y: Long) {
