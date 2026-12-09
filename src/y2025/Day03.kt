@@ -8,7 +8,6 @@ class Day03(private val input: Input) : Solution {
 
     override fun part2(): Any = input.lines.sumOf { maxJoltage(it, 12) }
 
-    /** Largest number formed by picking [maxDigit] digits from [item], in order. */
     private fun maxJoltage(item: String, maxDigit: Int): Long {
         var total = 0L
         var currentStart = 0
