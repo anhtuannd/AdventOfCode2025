@@ -30,16 +30,21 @@ class Day03(input: Input): Solution {
         } else {
             p1.first + columnDiff to p1.second + rowDiff
         }
-        if (vertexes.indexOf(p3) <= j || vertexes.indexOf(p4) <= j ) return false
-        return  (p3.isVertex() && p4.isVertex()).also {
-            if (it) println("$p1 $p2 $p3 $p4")
-        }
+        if (!p3.isLaterThan(p2) || !p4.isLaterThan(p2) ) return false
+        return  (p3.isVertex() && p4.isVertex())
     }
 
     fun Pair<Int, Int>.isVertex() : Boolean {
         return if (first in data.indices && second in data[first].indices) {
             data[first][second] == '#'
         } else false
+    }
+
+    fun Pair<Int, Int>.isLaterThan(point: Pair<Int, Int>) : Boolean {
+         return when {
+            first == point.first -> second > point.second
+            else -> first > point.first
+        }
     }
 
     fun solve(isSameLine: Boolean): Int {
