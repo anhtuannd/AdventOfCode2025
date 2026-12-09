@@ -2,7 +2,6 @@ package y2026
 
 import aoc.Input
 import aoc.Solution
-import kotlin.to
 
 class Day01(input: Input): Solution {
     private val data = input.lines.map { it.trim().toInt() }
